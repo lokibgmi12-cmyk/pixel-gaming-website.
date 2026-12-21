@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090914">
+
+  <title>PIXEL GAMING | Gaming Zone</title>
+  <meta name="description" content="Welcome to PIXEL GAMING. Watch Minecraft, Free Fire and gaming videos. Join our gaming community!">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #090914;
+      --panel: #121225;
+      --panel2: #191932;
+      --purple: #914cff;
+      --blue: #36a9ff;
+      --text: #ffffff;
+      --muted: #a8a8c0;
+      --border: rgba(255,255,255,.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9,9,20,.92);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: white;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .brand span {
+      color: var(--purple);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--panel2);
+      color: white;
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 10px;
+    }
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 35%, rgba(145,76,255,.22), transparent 45%),
+        radial-gradient(ellipse at 15% 85%, rgba(54,169,255,.15), transparent 45%);
+    }
+
+    .hero-content {
+      max-width: 750px;
+      padding: 100px 0;
+      animation: appear 1s ease both;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: #c9aaff;
+      background: rgba(145,76,255,.14);
+      border: 1px solid rgba(145,76,255,.35);
+      padding: 10px 17px;
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(38px, 7vw, 72px);
+      line-height: 1.15;
+      margin-bottom: 25px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #a56aff, #36a9ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 2;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(145,76,255,.25);
+    }
+
+    .btn-primary {
+      background: linear-gradient(110deg, var(--purple), var(--blue));
+      color: white;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--panel);
+    }
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(25px, 4vw, 38px);
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .featured-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      max-width: 850px;
+      margin: auto;
+      box-shadow: 0 15px 50px rgba(0,0,0,.25);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #05050b;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .featured-title {
+      padding: 17px 5px 5px;
+      font-weight: 600;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 200px;
+      max-width: 350px;
+      background: var(--panel);
+      color: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--purple);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .filter-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 14px;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(110deg, var(--purple), var(--blue));
+      color: white;
+      border-color: transparent;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .video-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform .3s, border-color .3s;
+    }
+
+    .video-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--purple);
+    }
+
+    .thumbnail {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      object-fit: cover;
+      background: #1b1b2b;
+    }
+
+    .video-info {
+      padding: 16px;
+    }
+
+    .video-info h3 {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .video-date {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .watch-btn {
+      display: inline-block;
+      margin-top: 14px;
+      color: #b99aff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status {
+      text-align: center;
+      color: var(--muted);
+      padding: 35px 10px;
+      grid-column: 1 / -1;
+      line-height: 1.8;
+    }
+
+    .about-card {
+      max-width: 850px;
+      margin: auto;
+      padding: 35px;
+      text-align: center;
+      background: linear-gradient(135deg, #17172e, #101020);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      line-height: 2;
+      margin-top: 15px;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .social-card {
+      text-align: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 28px 15px;
+      transition: .3s;
+    }
+
+    .social-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--blue);
+    }
+
+    .social-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .social-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        padding: 22px 5%;
+        background: #101020;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .video-grid,
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 570px;
+      }
+
+      .hero-content {
+        padding: 75px 0;
+      }
+
+      .toolbar {
+        align-items: stretch;
+      }
+
+      .search {
+        max-width: none;
+        width: 100%;
+      }
+
+      .about-card {
+        padding: 25px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <img src="logo.png" alt="PIXEL GAMING Logo" id="siteLogo">
+        <div>PIXEL <span>GAMING</span></div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#featured">Featured</a>
+        <a href="#videos">Videos</a>
+        <a href="#about">About</a>
+        <a href="#community">Community</a>
+      </nav>
+
+      <button class="menu-btn" id="menuBtn" aria-expanded="false">
+        ☰ Menu
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">WELCOME TO THE GAMING ZONE</div>
+
+          <h1>
+            PLAY BEYOND<br>
+            <span class="gradient-text">LIMITS.</span>
+          </h1>
+
+          <p>
+            Welcome to PIXEL GAMING! Explore epic gaming adventures,
+            Minecraft survival, Free Fire battles and exciting gaming
+            content. Join the community and be part of the action.
+          </p>
+
+          <div class="actions">
+            <a href="#videos" class="btn btn-primary">Explore Videos ↗</a>
+            <a href="https://www.youtube.com/@PIXELGAMIN12"
+               target="_blank" rel="noopener"
+               class="btn btn-secondary">▶ Subscribe</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="featured">
+      <div class="container reveal">
+        <div class="section-heading">
+          <h2>FEATURED <span class="gradient-text">VIDEO</span></h2>
+          <p>Watch the latest gaming action.</p>
+        </div>
+
+        <div class="featured-box">
+          <div class="video-frame">
+            <iframe
+              id="featuredPlayer"
+              src="about:blank"
+              title="PIXEL GAMING featured video"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="featured-title" id="featuredTitle">
+            Loading featured video...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="videos">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>LATEST <span class="gradient-text">VIDEOS</span></h2>
+          <p>Fresh videos straight from the PIXEL GAMING YouTube channel.</p>
+        </div>
+
+        <div class="toolbar reveal">
+          <input
+            type="search"
+            id="searchInput"
+            class="search"
+            placeholder="Search videos..."
+            aria-label="Search videos">
+
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="minecraft">Minecraft</button>
+            <button class="filter-btn" data-filter="freefire">Free Fire</button>
+          </div>
+        </div>
+
+        <div class="video-grid" id="videoGrid" aria-live="polite">
+          <div class="status">Loading your videos...</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container reveal">
+        <div class="section-heading">
+          <h2>ABOUT <span class="gradient-text">US</span></h2>
+        </div>
+
+        <div class="about-card">
+          <h2>WELCOME TO PIXEL GAMING</h2>
+          <p>
+            PIXEL GAMING is a gaming channel featuring Minecraft,
+            Free Fire and more exciting gaming content.
+            Watch our videos, enjoy the adventures and become
+            part of our growing gaming community!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="community">
+      <div class="container reveal">
+        <div class="section-heading">
+          <h2>JOIN OUR <span class="gradient-text">COMMUNITY</span></h2>
+          <p>Connect with PIXEL GAMING on social media.</p>
+        </div>
+
+        <div class="social-grid">
+          <a class="social-card"
+             href="https://www.youtube.com/@PIXELGAMIN12"
+             target="_blank" rel="noopener">
+            <h3>▶ YouTube</h3>
+            <p>Watch our latest gaming videos.</p>
+          </a>
+
+          <a class="social-card"
+             href="https://www.instagram.com/pixelgamin12?hvrq=OWZlYnN2ZG8ybmUy"
+             target="_blank" rel="noopener">
+            <h3>◎ Instagram</h3>
+            <p>Follow us for updates.</p>
+          </a>
+
+          <a class="social-card"
+             href="https://discord.gg/7ARD6uWumX"
+             target="_blank" rel="noopener">
+            <h3>🎮 Discord</h3>
+            <p>Join our gaming community.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> PIXEL GAMING. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    const API_URL = "/.netlify/functions/latest-videos";
+    const videoGrid = document.getElementById("videoGrid");
+    const searchInput = document.getElementById("searchInput");
+    const featuredPlayer = document.getElementById("featuredPlayer");
+    const featuredTitle = document.getElementById("featuredTitle");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    let allVideos = [];
+    let currentFilter = "all";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile navigation
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Hide the logo if the root-level logo.png file is missing.
+    document.getElementById("siteLogo").addEventListener("error", event => {
+      event.currentTarget.style.display = "none";
+    });
+
+    function getCategory(title) {
+      const text = String(title || "").toLowerCase();
+      if (text.includes("minecraft") || text.includes("#mc")) return "minecraft";
+      if (text.includes("free fire") || text.includes("freefire") || text.includes("ff max")) return "freefire";
+      return "gaming";
+    }
+
+    function formatDate(value) {
+      if (!value) return "Recently published";
+      const date = new Date(value);
+      return Number.isNaN(date.getTime())
+        ? "Recently published"
+        : date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function setFeaturedVideo(video) {
+      if (!video || !video.id) return;
+      featuredPlayer.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(video.id);
+      featuredTitle.textContent = video.title || "Latest PIXEL GAMING video";
+    }
+
+    function createVideoCard(video) {
+      const card = document.createElement("article");
+      card.className = "video-card";
+
+      const link = document.createElement("a");
+      link.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", "Watch " + (video.title || "video") + " on YouTube");
+
+      const image = document.createElement("img");
+      image.className = "thumbnail";
+      image.alt = video.title || "PIXEL GAMING video thumbnail";
+      image.loading = "lazy";
+      image.src = "https://i.ytimg.com/vi/" + encodeURIComponent(video.id) + "/hqdefault.jpg";
+      image.addEventListener("error", () => {
+        image.src = "https://i.ytimg.com/vi/" + encodeURIComponent(video.id) + "/mqdefault.jpg";
+      }, { once: true });
+      link.appendChild(image);
+
+      const info = document.createElement("div");
+      info.className = "video-info";
+
+      const title = document.createElement("h3");
+      title.textContent = video.title || "Untitled video";
+
+      const date = document.createElement("div");
+      date.className = "video-date";
+      date.textContent = formatDate(video.published);
+
+      const watch = document.createElement("span");
+      watch.className = "watch-btn";
+      watch.textContent = "▶ Watch on YouTube";
+
+      info.append(title, date, watch);
+      card.append(link, info);
+      return card;
+    }
+
+    function renderVideos() {
+      const term = searchInput.value.trim().toLowerCase();
+      const filtered = allVideos.filter(video => {
+        const title = String(video.title || "").toLowerCase();
+        const matchesSearch = title.includes(term);
+        const category = getCategory(video.title);
+        return matchesSearch && (currentFilter === "all" || category === currentFilter);
+      });
+
+      videoGrid.replaceChildren();
+      if (!filtered.length) {
+        const message = document.createElement("div");
+        message.className = "status";
+        message.textContent = allVideos.length
+          ? "No matching videos found. Try another search or filter."
+          : "No videos are available yet.";
+        videoGrid.appendChild(message);
+        return;
+      }
+      filtered.forEach(video => videoGrid.appendChild(createVideoCard(video)));
+    }
+
+    async function loadVideos() {
+      videoGrid.innerHTML = '<div class="status">Loading your latest videos...</div>';
+      try {
+        const response = await fetch(API_URL, {
+          method: "GET",
+          headers: { "Accept": "application/json" },
+          cache: "no-store"
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(data.error || "Video feed request failed (HTTP " + response.status + ").");
+        }
+
+        if (!Array.isArray(data.videos)) {
+          throw new Error(data.error || "The video feed returned an unexpected response.");
+        }
+
+        allVideos = data.videos
+          .filter(video => video && video.id)
+          .map(video => ({
+            id: String(video.id),
+            title: String(video.title || "Untitled video"),
+            published: video.published || ""
+          }));
+
+        if (!allVideos.length) {
+          throw new Error("The feed loaded, but YouTube returned no public videos for this channel.");
+        }
+
+        setFeaturedVideo(allVideos[0]);
+        renderVideos();
+      } catch (error) {
+        console.error("PIXEL GAMING video loading error:", error);
+        videoGrid.innerHTML = "";
+        const message = document.createElement("div");
+        message.className = "status";
+        message.textContent = "Videos could not load. " + error.message +
+          " Please check the Netlify RSS function and your channel feed.";
+        videoGrid.appendChild(message);
+        featuredTitle.textContent = "Featured video is currently unavailable.";
+      }
+    }
+
+    searchInput.addEventListener("input", renderVideos);
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        currentFilter = button.dataset.filter || "all";
+        renderVideos();
+      });
+    });
+
+    // Reveal-on-scroll animation, with a safe fallback.
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach(element => element.classList.add("visible"));
+    }
+
+    loadVideos();
+  </script>
+</body>
+</html>
