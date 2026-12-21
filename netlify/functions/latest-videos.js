@@ -1,51 +1,75 @@
-// Netlify Function for the latest public uploads from @PIXELGAMIN12.
-// Add YOUTUBE_API_KEY to Netlify environment variables.
-export default async () => {
-  const apiKey = process.env.YOUTUBE_API_KEY;
-  const respond = (statusCode, body) => ({
+// Netlify Function: fetch recent public uploads through YouTube's RSS feed.
+// No YouTube Data API key is required.
+
+const CHANNEL_URL = "https://www.youtube.com/@pixelgamin12";
+const CHANNEL_HANDLE = "@PIXELGAMIN12";
+
+function response(statusCode, payload) {
+  return {
     statusCode,
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300" },
-    body: JSON.stringify(body)
-  });
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "public, max-age=300, s-maxage=300"
+    },
+    body: JSON.stringify(payload)
+  };
+}
 
-  if (!apiKey) return respond(500, { videos: [], error: "Missing YOUTUBE_API_KEY environment variable in Netlify." });
+function decodeXml(value = "") {
+  return value
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+}
 
+function getTag(block, tagName) {
+  const escaped = tagName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = block.match(new RegExp(`<${escaped}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${escaped}>`, "i"));
+  return match ? decodeXml(match[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").trim()) : "";
+}
+
+export default async () => {
   try {
-    const channelUrl = new URL("https://www.googleapis.com/youtube/v3/channels");
-    channelUrl.search = new URLSearchParams({
-      part: "contentDetails,snippet", forHandle: "PIXELGAMIN12", key: apiKey
+    // Resolve the channel's permanent UC... ID from its public channel page.
+    const channelResponse = await fetch(CHANNEL_URL, {
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; PixelGamingVideoFeed/1.0)" }
     });
-    const channelResponse = await fetch(channelUrl);
-    const channelData = await channelResponse.json();
+    if (!channelResponse.ok) {
+      return response(502, { videos: [], error: `Could not open ${CHANNEL_HANDLE} channel page (HTTP ${channelResponse.status}).` });
+    }
 
-    if (!channelResponse.ok) return respond(channelResponse.status, {
-      videos: [], error: channelData.error?.message || "YouTube channel lookup failed."
+    const channelHtml = await channelResponse.text();
+    const idMatch = channelHtml.match(/(?:"channelId"\s*:\s*"|"externalId"\s*:\s*"|channel_id=)(UC[A-Za-z0-9_-]{22})/);
+    const channelId = idMatch?.[1];
+    if (!channelId) {
+      return response(502, { videos: [], error: `Could not resolve the channel ID for ${CHANNEL_HANDLE}. YouTube may have changed its page format; try again later.` });
+    }
+
+    const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`;
+    const feedResponse = await fetch(feedUrl, {
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; PixelGamingVideoFeed/1.0)" }
     });
+    if (!feedResponse.ok) {
+      return response(502, { videos: [], error: `YouTube RSS feed returned HTTP ${feedResponse.status}.` });
+    }
 
-    const uploads = channelData.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
-    if (!uploads) return respond(404, {
-      videos: [], error: "No channel found for @PIXELGAMIN12. Check the handle."
-    });
+    const xml = await feedResponse.text();
+    const entries = [...xml.matchAll(/<entry(?:\s[^>]*)?>([\s\S]*?)<\/entry>/gi)];
+    const videos = entries.map(([_, entry]) => {
+      const id = getTag(entry, "yt:videoId");
+      return {
+        id,
+        title: getTag(entry, "title") || "Untitled video",
+        published: getTag(entry, "published") || getTag(entry, "updated") || ""
+      };
+    }).filter(video => /^[A-Za-z0-9_-]{11}$/.test(video.id));
 
-    const playlistUrl = new URL("https://www.googleapis.com/youtube/v3/playlistItems");
-    playlistUrl.search = new URLSearchParams({
-      part: "snippet,contentDetails", playlistId: uploads, maxResults: "24", key: apiKey
-    });
-    const playlistResponse = await fetch(playlistUrl);
-    const playlistData = await playlistResponse.json();
-
-    if (!playlistResponse.ok) return respond(playlistResponse.status, {
-      videos: [], error: playlistData.error?.message || "YouTube uploads request failed."
-    });
-
-    const videos = (playlistData.items || []).map(item => ({
-      id: item.contentDetails?.videoId || item.snippet?.resourceId?.videoId,
-      title: item.snippet?.title || "Untitled video",
-      published: item.contentDetails?.videoPublishedAt || item.snippet?.publishedAt || ""
-    })).filter(video => video.id);
-
-    return respond(200, { videos });
+    return response(200, { channel: CHANNEL_HANDLE, channelId, videos });
   } catch (error) {
-    return respond(500, { videos: [], error: error?.message || "Unexpected video-feed error." });
+    return response(500, { videos: [], error: error?.message || "Unexpected YouTube RSS feed error." });
   }
 };
