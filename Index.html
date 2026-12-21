@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PIXEL GAMING | Official Gaming Website</title>
+<meta name="description" content="Welcome to PIXEL GAMING. Explore Minecraft, Free Fire and gaming entertainment.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080811;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #12121f;
+    padding: 13px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid #29203c;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d18aff;
+    font-weight: bold;
+    font-size: 19px;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid #a020f0;
+    box-shadow: 0 0 12px #a020f0;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #c16bff;
+}
+
+/* HERO */
+
+.hero {
+    padding: 85px 20px;
+    text-align: center;
+    background:
+    radial-gradient(circle at top, #542080, transparent 65%),
+    linear-gradient(135deg, #19102c, #080811);
+}
+
+.hero h1 {
+    font-size: clamp(28px, 6vw, 48px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #c36aff;
+    text-shadow: 0 0 20px #a020f0;
+}
+
+.hero p {
+    color: #c8c4d4;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #8b24db, #c13cff);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #a020f0;
+}
+
+/* COMMON SECTION */
+
+section {
+    padding: 40px 6%;
+}
+
+.section-title {
+    border-left: 4px solid #a020f0;
+    padding-left: 13px;
+    margin-bottom: 23px;
+    font-size: 24px;
+}
+
+/* FEATURED */
+
+.featured {
+    background: #151523;
+    border: 1px solid #302344;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.featured iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 10px;
+}
+
+.featured h3 {
+    margin-top: 15px;
+}
+
+.featured p {
+    color: #aaa;
+    margin-top: 8px;
+}
+
+/* SEARCH */
+
+.search-box {
+    width: 100%;
+    padding: 15px;
+    background: #191925;
+    border: 1px solid #41304e;
+    border-radius: 9px;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.search-box:focus {
+    outline: 2px solid #a020f0;
+}
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filters button {
+    background: #202032;
+    border: 1px solid #40304e;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.filters button.active {
+    background: #9427db;
+    border-color: #c36aff;
+}
+
+/* VIDEO GRID */
+
+.video-grid {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.video-card {
+    background: #171723;
+    border: 1px solid #30233e;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 16px #8e2ad1;
+}
+
+.video-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.video-details {
+    padding: 15px;
+}
+
+.video-details h3 {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.video-details p {
+    color: #ae8bc6;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+.watch {
+    display: inline-block;
+    color: #d18aff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.status {
+    color: #aaa;
+    padding: 20px 0;
+    line-height: 1.6;
+}
+
+.empty {
+    color: #aaa;
+    padding: 20px 0;
+}
+
+/* ABOUT */
+
+.about {
+    background: #141420;
+    text-align: center;
+}
+
+.about p {
+    max-width: 650px;
+    margin: 15px auto 25px;
+    color: #ccc;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    background: #07070d;
+    padding: 28px 15px;
+    text-align: center;
+    color: #aaa;
+    line-height: 2;
+}
+
+footer a {
+    color: #c16bff;
+    text-decoration: none;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    section {
+        padding: 28px 16px;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="#home" class="logo">
+        <img src="images/logo.png" alt="PIXEL GAMING Logo">
+        <span>PIXEL GAMING</span>
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#featured">Featured</a>
+        <a href="#videos">Videos</a>
+        <a href="#about">About</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+    <h1>WELCOME TO <span>PIXEL GAMING</span></h1>
+
+    <p>
+        Gaming | Minecraft | Free Fire<br>
+        Your ultimate gaming destination!
+    </p>
+
+    <a class="btn"
+       href="https://www.youtube.com/@PIXELGAMIN12"
+       target="_blank"
+       rel="noopener">
+       SUBSCRIBE NOW
+    </a>
+
+</div>
+
+<!-- FEATURED VIDEO -->
+
+<section id="featured">
+
+    <h2 class="section-title">FEATURED VIDEO</h2>
+
+    <div class="featured">
+
+        <iframe id="featuredPlayer"
+            src=""
+            title="Featured PIXEL GAMING video"
+            allowfullscreen>
+        </iframe>
+
+        <h3 id="featuredTitle">Latest Gaming Video</h3>
+
+        <p>Watch our latest gaming adventure!</p>
+
+    </div>
+
+</section>
+
+<!-- LATEST VIDEOS -->
+
+<section id="videos">
+
+    <h2 class="section-title">LATEST UPLOADS</h2>
+
+    <input
+        type="search"
+        class="search-box"
+        id="search"
+        placeholder="Search your gaming videos..."
+        aria-label="Search gaming videos">
+
+    <div class="filters">
+
+        <button class="active" data-category="all">
+            All Videos
+        </button>
+
+        <button data-category="minecraft">
+            Minecraft
+        </button>
+
+        <button data-category="freefire">
+            Free Fire
+        </button>
+
+    </div>
+
+    <p class="status" id="status">
+        Loading your latest videos...
+    </p>
+
+    <div class="video-grid" id="videoGrid"></div>
+
+    <p class="empty" id="emptyMessage" hidden>
+        No videos found.
+    </p>
+
+    <button class="btn" id="refreshButton" type="button">
+        REFRESH VIDEOS
+    </button>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <h2>ABOUT PIXEL GAMING</h2>
+
+    <p>
+        Welcome to PIXEL GAMING!
+        Explore Minecraft adventures, Free Fire battles,
+        gaming challenges and exciting entertainment.
+        Join our community and enjoy the gaming journey!
+    </p>
+
+    <a class="btn"
+       href="https://www.youtube.com/@PIXELGAMIN12"
+       target="_blank"
+       rel="noopener">
+       VISIT MY YOUTUBE CHANNEL
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>© 2026 PIXEL GAMING</p>
+
+    <p>Made for Gamers ❤️</p>
+
+    <a href="#home">Back to Top ↑</a>
+
+</footer>
+
+<script>
+
+// WEBSITE SETTINGS
+
+const SETTINGS = {
+    channelURL: "https://www.youtube.com/@PIXELGAMIN12",
+    refreshInterval: 5 * 60 * 1000
+};
+
+let videos = [];
+let selectedCategory = "all";
+
+// GET VIDEO CATEGORY FROM TITLE
+
+function getCategory(title) {
+
+    const name = title.toLowerCase();
+
+    if (name.includes("minecraft")) return "minecraft";
+    if (name.includes("free fire")) return "freefire";
+
+    return "other";
+}
+
+// ESCAPE VIDEO TITLE FOR SAFE DISPLAY
+
+function safeText(value) {
+    return String(value || "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// CREATE VIDEO CARDS
+
+function displayVideos() {
+
+    const grid = document.getElementById("videoGrid");
+
+    const search = document.getElementById("search")
+        .value.toLowerCase().trim();
+
+    grid.innerHTML = "";
+
+    const filtered = videos.filter(video => {
+
+        const categoryMatch =
+            selectedCategory === "all" ||
+            video.category === selectedCategory;
+
+        const searchMatch =
+            video.title.toLowerCase().includes(search);
+
+        return categoryMatch && searchMatch;
+    });
+
+    filtered.forEach(video => {
+
+        const card = document.createElement("article");
+
+        card.className = "video-card";
+
+        const link = document.createElement("a");
+
+        link.href = "https://www.youtube.com/watch?v=" + video.id;
+        link.target = "_blank";
+        link.rel = "noopener";
+
+        const image = document.createElement("img");
+
+        image.src =
+            "https://img.youtube.com/vi/" +
+            encodeURIComponent(video.id) +
+            "/hqdefault.jpg";
+
+        image.alt = video.title;
+        image.loading = "lazy";
+
+        link.appendChild(image);
+
+        const details = document.createElement("div");
+
+        details.className = "video-details";
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = video.title;
+
+        const category = document.createElement("p");
+
+        category.textContent =
+            video.category === "minecraft"
+            ? "MINECRAFT"
+            : video.category === "freefire"
+            ? "FREE FIRE"
+            : "GAMING";
+
+        const watch = document.createElement("a");
+
+        watch.href = link.href;
+        watch.target = "_blank";
+        watch.rel = "noopener";
+        watch.className = "watch";
+        watch.textContent = "WATCH VIDEO →";
+
+        details.append(heading, category, watch);
+
+        card.append(link, details);
+
+        grid.appendChild(card);
+    });
+
+    document.getElementById("emptyMessage").hidden =
+        filtered.length > 0;
+
+}
+
+// FILTER BUTTONS
+
+document.querySelectorAll(".filters button")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            selectedCategory = button.dataset.category;
+
+            document.querySelectorAll(".filters button")
+                .forEach(btn => btn.classList.remove("active"));
+
+            button.classList.add("active");
+
+            displayVideos();
+        });
+
+    });
+
+// SEARCH
+
+document.getElementById("search")
+    .addEventListener("input", displayVideos);
+
+// LOAD YOUTUBE VIDEOS
+
+async function loadLatestVideos() {
+
+    const status = document.getElementById("status");
+
+    status.textContent = "Checking YouTube for latest uploads...";
+
+    try {
+
+        const response = await fetch(
+            "/.netlify/functions/latest-videos"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to connect to YouTube");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.videos)) {
+            throw new Error("Invalid video data");
+        }
+
+        videos = data.videos.map(video => ({
+            id: video.id,
+            title: video.title,
+            category: getCategory(video.title),
+            published: video.published
+        }));
+
+        if (videos.length > 0) {
+
+            const featured = videos[0];
+
+            document.getElementById("featuredPlayer").src =
+                "https://www.youtube-nocookie.com/embed/" +
+                encodeURIComponent(featured.id);
+
+            document.getElementById("featuredTitle").textContent =
+                featured.title;
+
+            status.textContent =
+                "Showing your latest " + videos.length +
+                " YouTube uploads.";
+
+        } else {
+
+            document.getElementById("featuredPlayer").src = "";
+
+            status.textContent =
+                "No public videos were found on your channel.";
+
+        }
+
+        displayVideos();
+
+    } catch (error) {
+
+        status.textContent =
+            "Unable to load videos. Check your connection and try again.";
+
+        document.getElementById("videoGrid").innerHTML = "";
+
+        document.getElementById("emptyMessage").hidden = true;
+
+    }
+
+}
+
+// MANUAL REFRESH
+
+document.getElementById("refreshButton")
+    .addEventListener("click", loadLatestVideos);
+
+// INITIAL LOAD
+
+loadLatestVideos();
+
+// AUTOMATIC CHECK EVERY FIVE MINUTES
+
+setInterval(loadLatestVideos, SETTINGS.refreshInterval);
+
+</script>
+
+</body>
+</html>
